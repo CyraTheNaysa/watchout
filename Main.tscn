@@ -1,3 +1,13 @@
 [gd_scene format=3 uid="uid://ctglsimhldkvd"]
 
-[node name="Node2D" type="Node2D" unique_id=1569808502]
+[ext_resource type="PackedScene" uid="uid://dy1ccvaqv06vy" path="res://player.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://byjt43gl2dl65" path="res://orb.tscn" id="2_uu6xs"]
+
+[node name="Main" type="Node2D" unique_id=1569808502]
+
+[node name="Player" parent="." unique_id=1758965323 instance=ExtResource("1_glv2v")]
+position = Vector2(576, 560)
+scale = Vector2(1.28, 1.2)
+
+[node name="Orb" parent="." unique_id=185149426 instance=ExtResource("2_uu6xs")]
+position = Vector2(573, -47)
