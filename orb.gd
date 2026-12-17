@@ -1,15 +1,41 @@
 extends Area2D
 @export var fall_speed: float = 250.0
+@export var red_texture: Texture2D
+@export var blue_texture: Texture2D
+@export var yellow_texture: Texture2D
+@export var green_texture: Texture2D
+@export var purple_texture: Texture2D
 var orb_color: String = "red"
+func _ready():
+	var colors = ["red", "blue","yellow", "green","purple"]
+	orb_color = colors.pick_random()
+	update_orb_texture()
+	fall_speed = get_tree().get_meta("orb_fall_speed",250)
 func _process(delta):
 	position.y += fall_speed*delta
 	if position.y > 700:
+		get_tree().current_scene.add_miss()
 		queue_free()
 
 func _on_body_entered(body):
 	if body is CharacterBody2D:
 		if orb_color == body.colors[body.current_color_index]:
-			print("color cocok")
+			get_tree().current_scene.add_score()
 		else:
-			print("Wrong ones")
+			get_tree().current_scene.add_miss()
 		queue_free()
+
+
+func update_orb_texture():
+	match orb_color:
+		"red":
+			$Sprite2D.texture = red_texture
+		"blue":
+			$Sprite2D.texture = blue_texture
+		"yellow":
+			$Sprite2D.texture = yellow_texture
+		"green":
+			$Sprite2D.texture = green_texture
+		"purple":
+			$Sprite2D.texture = purple_texture
+			

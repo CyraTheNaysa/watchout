@@ -1,13 +1,71 @@
 [gd_scene format=3 uid="uid://ctglsimhldkvd"]
 
-[ext_resource type="PackedScene" uid="uid://dy1ccvaqv06vy" path="res://player.tscn" id="1_glv2v"]
-[ext_resource type="PackedScene" uid="uid://byjt43gl2dl65" path="res://orb.tscn" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://b3ebkyxhjmni3" path="res://main.gd" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://dy1ccvaqv06vy" path="res://player.tscn" id="2_r0du0"]
 
 [node name="Main" type="Node2D" unique_id=1569808502]
+script = ExtResource("1_glv2v")
 
-[node name="Player" parent="." unique_id=1758965323 instance=ExtResource("1_glv2v")]
+[node name="Player" parent="." unique_id=1758965323 instance=ExtResource("2_r0du0")]
 position = Vector2(576, 560)
 scale = Vector2(1.28, 1.2)
 
-[node name="Orb" parent="." unique_id=185149426 instance=ExtResource("2_uu6xs")]
-position = Vector2(573, -47)
+[node name="ScoreLabel" type="Label" parent="." unique_id=1303682890]
+offset_right = 1148.0
+offset_bottom = 97.0
+theme_override_font_sizes/font_size = 40
+text = "Score : 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissLabel" type="Label" parent="." unique_id=1085927285]
+offset_left = 62.0
+offset_top = 22.0
+offset_right = 1214.0
+offset_bottom = 113.0
+theme_override_font_sizes/font_size = 40
+text = "Misses : 0"
+
+[node name="ComboLabel" type="Label" parent="." unique_id=68542610]
+offset_left = -24.0
+offset_top = 25.0
+offset_right = 1128.0
+offset_bottom = 116.0
+theme_override_font_sizes/font_size = 40
+text = "Combo : 0"
+horizontal_alignment = 2
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=2026766103]
+process_mode = 3
+visible = false
+offset_right = 1194.0
+offset_bottom = 667.0
+theme_override_font_sizes/font_size = 60
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryLabel" type="Label" parent="." unique_id=1057157079]
+process_mode = 3
+visible = false
+offset_right = 1194.0
+offset_bottom = 667.0
+theme_override_font_sizes/font_size = 60
+text = "YOU WIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="." unique_id=1290249468]
+visible = false
+offset_left = 374.0
+offset_top = 458.0
+offset_right = 782.0
+offset_bottom = 579.0
+text = "PLAY AGAIN"
+
+[node name="ColorLabel" type="Label" parent="." unique_id=2075596636]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Red"
+
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]

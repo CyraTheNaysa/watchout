@@ -1,6 +1,6 @@
 extends CharacterBody2D
 @export var speed: float = 500.0
-var colors = ["red","blue","yellow"]
+var colors = ["red","blue","yellow", "green","purple"]
 var current_color_index = 0
 
 
@@ -23,5 +23,9 @@ func switch_color():
 			$Sprite2D.modulate = Color.BLUE
 		"yellow":
 			$Sprite2D.modulate = Color.YELLOW
-			
+		"green":
+			$Sprite2D.modulate = Color.GREEN
+		"purple":
+			$Sprite2D.modulate = Color.PURPLE
+	get_tree().current_scene.update_color(new_color)
 	
