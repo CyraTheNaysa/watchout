@@ -13,10 +13,12 @@ func _ready():
 	update_orb_texture()
 	fall_speed = get_tree().get_meta("orb_fall_speed",250)
 func _process(delta):
+	if is_catching:
+		return
 	position.y += fall_speed*delta
 	if position.y > 700:
-		get_tree().current_scene.add_miss()
 		catchfx()
+		get_tree().current_scene.add_miss()
 
 func _on_body_entered(body):
 	if body is CharacterBody2D:
@@ -42,6 +44,8 @@ func update_orb_texture():
 			$Sprite2D.texture = purple_texture
 	
 func catchfx():
+	if is_catching:
+		return
 	is_catching = true
 	set_deferred("monitoring",false)
 	var tween = create_tween()
