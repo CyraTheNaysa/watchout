@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dhotg5ugvudw1"]
 
 [ext_resource type="Texture2D" uid="uid://b6f0qi878vdqu" path="res://logo.png" id="1_glbon"]
+[ext_resource type="Texture2D" uid="uid://bvuvtrfbd6r7g" path="res://title-bg.png" id="1_nlkkf"]
 [ext_resource type="Texture2D" uid="uid://cc4ymoxf0c6se" path="res://play.png" id="2_nlkkf"]
 [ext_resource type="Texture2D" uid="uid://crtactwugm4yn" path="res://play-pressed.png" id="3_qe12f"]
 [ext_resource type="Texture2D" uid="uid://b1vpoabghwaun" path="res://play-hovered.png" id="4_8qtwp"]
@@ -12,8 +13,11 @@ anchors_preset = 0
 
 [node name="Background" type="TextureRect" parent="." unique_id=2135990420]
 layout_mode = 0
-offset_right = 1196.0
-offset_bottom = 695.0
+offset_left = -10.0
+offset_top = -180.0
+offset_right = 1186.0
+offset_bottom = 820.0
+texture = ExtResource("1_nlkkf")
 
 [node name="Logo" type="TextureRect" parent="." unique_id=29567096]
 layout_mode = 0
@@ -42,7 +46,7 @@ offset_top = 23.0
 offset_right = 341.0
 offset_bottom = 98.0
 text = "Move : Left/Right Arrow
-Switch Color : Space
+Switch Color : 1-5
 Catch 50 matching orbs and avoid bombs"
 
 [connection signal="pressed" from="Playbutton" to="Playbutton" method="_on_pressed"]

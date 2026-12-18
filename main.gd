@@ -5,6 +5,7 @@ var misses = 0
 var combo = 0
 var best_combo = 0
 var last_spawn = -100
+var gameended = false
 const ORB_SCENE = preload("res://orb.tscn")
 var spawn_timer: float = 0.0
 var spawn_interval: float = 1.5
@@ -18,6 +19,7 @@ func _ready():
 	randomize()
 	loadbestscore()
 	difficulty()
+	fadein()
 	countdown()
 func spawn_orb():
 	var random_x = randf_range(40,1112)
@@ -26,7 +28,12 @@ func spawn_orb():
 		random_x = randf_range(40,1112)
 		attempt += 1
 	last_spawn = random_x
-	if randf() < 0.15:
+	var bomb_chance = 0.15
+	if score >= 35:
+		bomb_chance = 0.25
+	elif score >= 15:
+		bomb_chance = 0.20
+	if randf() < bomb_chance:
 		var bomb = BOMB_SCENE.instantiate()
 		bomb.position = Vector2(random_x, -40)
 		add_child(bomb)
@@ -42,20 +49,39 @@ func _process(delta):
 		spawn_orb()
 		
 func victory():
+	if gameended:
+		return
+	gameended = true
 	if get_tree().paused:
 		return
+	$Player.set_physics_process(false)
+	$Player.set_process(false)
 	screenshake()
 	get_tree().paused = true
-	$Stats/VictoryLabel.visible = true
+	await endanimation($Stats/VictoryLabel)
 	$Stats/RestartButton.visible = true
+	$Stats/WinBg.visible = true
+	$Stats/RestartButton.modulate.a = 0.0
+	var tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($Stats/RestartButton,"modulate:a",1.0,0.3)
 	stats()
 func game_over():
+	if gameended:
+		return
+	gameended = true
 	if get_tree().paused:
 		return
+	$Player.set_physics_process(false)
+	$Player.set_process(false)
 	await screenshake(12.0,0.3)
 	get_tree().paused = true
-	$Stats/GameOverLabel.visible = true
+	await endanimation($Stats/GameOverLabel)
 	$Stats/RestartButton.visible = true
+	$Stats/RestartButton.modulate.a = 0.0
+	var tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($Stats/RestartButton, "modulate:a",1.0,0.3)
 	stats()
 func add_miss():
 	misses += 1
@@ -161,6 +187,7 @@ func stats():
 	$Stats/bestcombo.visible = true
 	$Stats/bestscoreLabel.visible = true
 	$Stats/BG.visible = true
+	$Stats/GameoverBg.visible = true
 func show_milestone(message: String):
 	$MilestoneLabel.text = message
 	$MilestoneLabel.visible =true
@@ -209,3 +236,22 @@ func countdown():
 		await get_tree().create_timer(0.8, true).timeout
 	$countdown.visible = false
 	get_tree().paused = false
+
+func endanimation(label : Sprite2D):
+	label.visible = true
+	label.scale = Vector2(0.3,0.3)
+	label.modulate.a = 0.0
+	
+	var tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.set_parallel(true)
+	tween.tween_property(label, "scale", Vector2.ONE,0.4)
+	tween.tween_property(label, "modulate:a",1.0,0.4)
+	await tween.finished
+func fadein():
+	$fadeoverlay.visible = true
+	$fadeoverlay.color = Color.BLACK
+	var tween = create_tween()
+	tween.tween_property($fadeoverlay, "color:a",0.0,0.5)
+	await tween.finished
+	$fadeoverlay.visible = false
