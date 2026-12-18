@@ -38,6 +38,8 @@ func randomizebg():
 func _ready():
 	randomize()
 	randomizebg()
+	updateheart()
+	animatebg()
 	loadbestscore()
 	difficulty()
 	get_tree().paused = true
@@ -116,8 +118,8 @@ func game_over():
 	
 func add_miss():
 	misses += 1
+	updateheart()
 	total_miss += 1
-	$MissLabel.text = "Misses: " + str(misses)
 	if misses >= 5:
 		game_over()
 		stats()
@@ -272,7 +274,6 @@ func endanimation(label : Sprite2D):
 	label.visible = true
 	label.scale = Vector2(0.3,0.3)
 	label.modulate.a = 0.0
-	
 	var tween = create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.set_parallel(true)
@@ -288,8 +289,16 @@ func fadein():
 	await tween.finished
 	$fadeoverlay.visible = false
 	$fadeoverlay.modulate.a = 1.0
-
-
 func _on_texture_button_pressed():
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+func animatebg():
+	var tween = create_tween()
+	tween.set_loops()
+	tween.tween_property($TextureRect,"modulate",$TextureRect.modulate.lightened(0.08),2.5)
+	tween.tween_property($TextureRect,"modulate",$TextureRect.modulate,2.5)
+func updateheart():
+	var hearts = $Heartcontainer.get_children()
+	for i in range(hearts.size()):
+		hearts[i].visible = i >= misses

@@ -51,4 +51,6 @@ text = "Move : Left/Right Arrow
 Switch Color : 1-5
 Catch 50 matching orbs and avoid bombs"
 
+[connection signal="mouse_entered" from="Playbutton" to="." method="_on_playbutton_mouse_entered"]
+[connection signal="mouse_exited" from="Playbutton" to="." method="_on_playbutton_mouse_exited"]
 [connection signal="pressed" from="Playbutton" to="Playbutton" method="_on_pressed"]

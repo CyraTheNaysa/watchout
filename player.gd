@@ -13,27 +13,30 @@ func _physics_process(delta):
 	position.x = clamp(position.x,50,1102)
 	if Input.is_key_pressed(KEY_1):
 		select_color(0)
-	elif Input.is_key_pressed(KEY_2):
+	if Input.is_key_pressed(KEY_2):
 		select_color(1)
-	elif Input.is_key_pressed(KEY_3):
+	if Input.is_key_pressed(KEY_3):
 		select_color(2)
-	elif Input.is_key_pressed(KEY_4):
+	if Input.is_key_pressed(KEY_4):
 		select_color(3)
-	elif Input.is_key_pressed(KEY_5):
+	if Input.is_key_pressed(KEY_5):
 		select_color(4)
 func bucket_color():
 	var new_color = colors[current_color_index]
+	var target_color = Color.WHITE
 	match new_color:
 		"red":
-			$Sprite2D.modulate = Color.RED
+			target_color = Color.RED
 		"blue":
-			$Sprite2D.modulate = Color.BLUE
+			target_color = Color.BLUE
 		"yellow":
-			$Sprite2D.modulate = Color.YELLOW
+			target_color = Color.YELLOW
 		"green":
-			$Sprite2D.modulate = Color.GREEN
+			target_color = Color.GREEN
 		"purple":
-			$Sprite2D.modulate = Color.PURPLE
+			target_color = Color.PURPLE
+	var tween = create_tween()
+	tween.tween_property($Sprite2D, "modulate",target_color,0.15)
 func select_color(index: int):
 	if current_color_index == index:
 		return

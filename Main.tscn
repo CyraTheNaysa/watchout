@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://ckjyo5e2xajw" path="res://mainmenu.png" id="19_devvj"]
 [ext_resource type="Texture2D" uid="uid://w3grmeenutyj" path="res://mainmenu-pressed.png" id="20_3b0ty"]
 [ext_resource type="Texture2D" uid="uid://becksbe75ljro" path="res://mainmenu-hover.png" id="21_bg4s2"]
+[ext_resource type="Texture2D" uid="uid://g81f4j4fi8bi" path="res://heart.png" id="22_3b0ty"]
 
 [sub_resource type="SystemFont" id="SystemFont_8e0wm"]
 force_autohinter = true
@@ -29,10 +30,10 @@ force_autohinter = true
 script = ExtResource("1_glv2v")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=563197996]
-offset_left = -22.0
-offset_top = -90.0
-offset_right = 1185.0
-offset_bottom = 910.0
+offset_left = -20.0
+offset_top = -16.0
+offset_right = 1187.0
+offset_bottom = 984.0
 texture = ExtResource("2_cm0pq")
 
 [node name="Ground" type="Sprite2D" parent="." unique_id=1948645315]
@@ -41,18 +42,13 @@ scale = Vector2(22.046873, 3.0156255)
 texture = ExtResource("3_kjvhd")
 
 [node name="Panel3" type="Sprite2D" parent="." unique_id=1197302185]
-position = Vector2(1003.27515, 51)
+position = Vector2(994.99994, 57)
 scale = Vector2(1.8965404, 1)
 texture = ExtResource("3_fos0i")
 
 [node name="Panel2" type="Sprite2D" parent="." unique_id=2049487448]
-position = Vector2(573.125, 52.00003)
+position = Vector2(758, 58)
 scale = Vector2(1.6480772, 1)
-texture = ExtResource("3_fos0i")
-
-[node name="Panel" type="Sprite2D" parent="." unique_id=1921607037]
-position = Vector2(154, 50.000015)
-scale = Vector2(1.7307693, 1)
 texture = ExtResource("3_fos0i")
 
 [node name="Player" parent="." unique_id=1758965323 instance=ExtResource("2_r0du0")]
@@ -78,35 +74,29 @@ theme_override_font_sizes/font_size = 25
 text = "+1"
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1303682890]
-offset_right = 1148.0
-offset_bottom = 97.0
+offset_left = 677.99994
+offset_top = 7.0
+offset_right = 838.99994
+offset_bottom = 104.0
 theme_override_font_sizes/font_size = 40
 text = "Score : 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MissLabel" type="Label" parent="." unique_id=1085927285]
-offset_left = 58.0
-offset_top = 23.0
-offset_right = 241.0
-offset_bottom = 114.0
-theme_override_font_sizes/font_size = 40
-text = "Misses : 0"
-
 [node name="ComboLabel" type="Label" parent="." unique_id=68542610]
-offset_left = 839.0
-offset_top = 23.0
-offset_right = 1101.0
-offset_bottom = 114.0
+offset_left = 900.99994
+offset_top = 28.0
+offset_right = 1092.0
+offset_bottom = 83.0
 theme_override_font_sizes/font_size = 40
 text = "Combo : 0"
 horizontal_alignment = 2
 
 [node name="ColorLabel" type="Label" parent="." unique_id=2075596636]
 offset_left = 11.0
-offset_top = 601.0
+offset_top = 602.0
 offset_right = 1165.0
-offset_bottom = 643.0
+offset_bottom = 644.0
 theme_override_font_sizes/font_size = 30
 text = "Red"
 horizontal_alignment = 1
@@ -325,6 +315,38 @@ offset_bottom = 689.0
 theme_override_font_sizes/font_size = 100
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Heartcontainer" type="HBoxContainer" parent="." unique_id=492806785]
+offset_left = 23.0
+offset_top = 15.0
+offset_right = 416.0
+offset_bottom = 107.0
+scale = Vector2(0.8812252, 0.88891906)
+
+[node name="Heart1" type="TextureRect" parent="Heartcontainer" unique_id=477573429]
+layout_mode = 2
+texture = ExtResource("22_3b0ty")
+expand_mode = 3
+
+[node name="Heart2" type="TextureRect" parent="Heartcontainer" unique_id=216119265]
+layout_mode = 2
+texture = ExtResource("22_3b0ty")
+expand_mode = 3
+
+[node name="Heart3" type="TextureRect" parent="Heartcontainer" unique_id=926946346]
+layout_mode = 2
+texture = ExtResource("22_3b0ty")
+expand_mode = 3
+
+[node name="Heart4" type="TextureRect" parent="Heartcontainer" unique_id=1456227192]
+layout_mode = 2
+texture = ExtResource("22_3b0ty")
+expand_mode = 3
+
+[node name="Heart5" type="TextureRect" parent="Heartcontainer" unique_id=1643442976]
+layout_mode = 2
+texture = ExtResource("22_3b0ty")
+expand_mode = 3
 
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="PauseMenu/Resumebutton" to="." method="_on_resumebutton_pressed"]

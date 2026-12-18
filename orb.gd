@@ -12,6 +12,9 @@ func _ready():
 	orb_color = colors.pick_random()
 	update_orb_texture()
 	fall_speed = get_tree().get_meta("orb_fall_speed",250)
+	scale = Vector2.ZERO
+	var tween = create_tween()
+	tween.tween_property(self, "scale",Vector2.ONE,0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 func _process(delta):
 	if is_catching:
 		return
@@ -53,5 +56,6 @@ func catchfx():
 	tween.tween_property(self,"scale",Vector2.ZERO,0.18)
 	tween.parallel().tween_property(self,"modulate:a",0.0,0.18)
 	tween.tween_property(self, "rotation",rotation + TAU, 0.18)
+	tween.tween_property(self,"modulate",Color.WHITE,0.05)
 	await tween.finished
 	queue_free()
