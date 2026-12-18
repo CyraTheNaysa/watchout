@@ -6,6 +6,7 @@ extends Area2D
 @export var green_texture: Texture2D
 @export var purple_texture: Texture2D
 var orb_color: String = "red"
+var is_catching = false
 func _ready():
 	var colors = ["red", "blue","yellow", "green","purple"]
 	orb_color = colors.pick_random()
@@ -15,16 +16,17 @@ func _process(delta):
 	position.y += fall_speed*delta
 	if position.y > 700:
 		get_tree().current_scene.add_miss()
-		queue_free()
+		catchfx()
 
 func _on_body_entered(body):
 	if body is CharacterBody2D:
 		if orb_color == body.colors[body.current_color_index]:
 			get_tree().current_scene.add_score()
+			get_tree().current_scene.score_popup()
 		else:
 			get_tree().current_scene.add_miss()
-		queue_free()
-
+		body.bouncefx()
+		catchfx()
 
 func update_orb_texture():
 	match orb_color:
@@ -38,4 +40,12 @@ func update_orb_texture():
 			$Sprite2D.texture = green_texture
 		"purple":
 			$Sprite2D.texture = purple_texture
-			
+	
+func catchfx():
+	is_catching = true
+	set_deferred("monitoring",false)
+	var tween = create_tween()
+	tween.tween_property(self,"scale",Vector2.ZERO,0.15)
+	tween.parallel().tween_property(self,"modulate:a",0.0,0.15)
+	await tween.finished
+	queue_free()

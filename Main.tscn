@@ -1,14 +1,67 @@
 [gd_scene format=3 uid="uid://ctglsimhldkvd"]
 
 [ext_resource type="Script" uid="uid://b3ebkyxhjmni3" path="res://main.gd" id="1_glv2v"]
+[ext_resource type="Texture2D" uid="uid://cx0v1opntyw8t" path="res://bg.jpg" id="2_cm0pq"]
 [ext_resource type="PackedScene" uid="uid://dy1ccvaqv06vy" path="res://player.tscn" id="2_r0du0"]
+[ext_resource type="Texture2D" uid="uid://diuxsjn5pmret" path="res://panel.png" id="3_fos0i"]
+[ext_resource type="Texture2D" uid="uid://bsb2tl8sa5bln" path="res://pause.png" id="5_3dxm6"]
+[ext_resource type="Script" uid="uid://dwp8erqrb8wvf" path="res://scorepopup.gd" id="5_20pc6"]
+[ext_resource type="Texture2D" uid="uid://dwy0pk407k6d7" path="res://pause-pressed.png" id="6_lgr22"]
+[ext_resource type="Texture2D" uid="uid://cc8sdxkhhi0kp" path="res://pause-hover.png" id="7_trn2v"]
+[ext_resource type="Texture2D" uid="uid://cc4ymoxf0c6se" path="res://play.png" id="8_wkp8b"]
+[ext_resource type="Texture2D" uid="uid://crtactwugm4yn" path="res://play-pressed.png" id="9_20pc6"]
+[ext_resource type="Texture2D" uid="uid://b1vpoabghwaun" path="res://play-hovered.png" id="10_5vvyt"]
+
+[sub_resource type="SystemFont" id="SystemFont_8e0wm"]
+force_autohinter = true
 
 [node name="Main" type="Node2D" unique_id=1569808502]
 script = ExtResource("1_glv2v")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=563197996]
+offset_left = -22.0
+offset_top = -90.0
+offset_right = 1185.0
+offset_bottom = 910.0
+texture = ExtResource("2_cm0pq")
+
+[node name="Panel3" type="Sprite2D" parent="." unique_id=1197302185]
+position = Vector2(1003.27515, 51)
+scale = Vector2(1.8965404, 1)
+texture = ExtResource("3_fos0i")
+
+[node name="Panel2" type="Sprite2D" parent="." unique_id=2049487448]
+position = Vector2(573.125, 52.00003)
+scale = Vector2(1.6480772, 1)
+texture = ExtResource("3_fos0i")
+
+[node name="Panel" type="Sprite2D" parent="." unique_id=1921607037]
+position = Vector2(154, 50.000015)
+scale = Vector2(1.7307693, 1)
+texture = ExtResource("3_fos0i")
+
 [node name="Player" parent="." unique_id=1758965323 instance=ExtResource("2_r0du0")]
-position = Vector2(576, 560)
+position = Vector2(576, 525)
 scale = Vector2(1.28, 1.2)
+
+[node name="popup" type="Control" parent="Player" unique_id=1155100379]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -450.00003
+offset_top = -437.5
+offset_right = -410.00003
+offset_bottom = -397.5
+
+[node name="scorepopup" type="Label" parent="Player/popup" unique_id=2137391013]
+layout_mode = 0
+offset_left = 484.37503
+offset_top = 373.3333
+offset_right = 524.375
+offset_bottom = 408.3333
+theme_override_font_sizes/font_size = 25
+text = "+1"
+script = ExtResource("5_20pc6")
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1303682890]
 offset_right = 1148.0
@@ -19,21 +72,48 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MissLabel" type="Label" parent="." unique_id=1085927285]
-offset_left = 62.0
-offset_top = 22.0
-offset_right = 1214.0
-offset_bottom = 113.0
+offset_left = 58.0
+offset_top = 23.0
+offset_right = 241.0
+offset_bottom = 114.0
 theme_override_font_sizes/font_size = 40
 text = "Misses : 0"
 
 [node name="ComboLabel" type="Label" parent="." unique_id=68542610]
-offset_left = -24.0
-offset_top = 25.0
-offset_right = 1128.0
-offset_bottom = 116.0
+offset_left = 839.0
+offset_top = 23.0
+offset_right = 1101.0
+offset_bottom = 114.0
 theme_override_font_sizes/font_size = 40
 text = "Combo : 0"
 horizontal_alignment = 2
+
+[node name="RestartButton" type="Button" parent="." unique_id=1290249468]
+process_mode = 3
+visible = false
+offset_left = 374.0
+offset_top = 458.0
+offset_right = 782.0
+offset_bottom = 579.0
+text = "PLAY AGAIN"
+
+[node name="ColorLabel" type="Label" parent="." unique_id=2075596636]
+offset_left = 537.0
+offset_top = 579.0
+offset_right = 613.0
+offset_bottom = 621.0
+theme_override_font_sizes/font_size = 30
+text = "Red"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="TextureButton" parent="." unique_id=1371278843]
+offset_left = 1060.0
+offset_top = 567.0
+offset_right = 1124.0
+offset_bottom = 631.0
+texture_normal = ExtResource("5_3dxm6")
+texture_pressed = ExtResource("6_lgr22")
+texture_hover = ExtResource("7_trn2v")
 
 [node name="GameOverLabel" type="Label" parent="." unique_id=2026766103]
 process_mode = 3
@@ -55,17 +135,41 @@ text = "YOU WIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RestartButton" type="Button" parent="." unique_id=1290249468]
+[node name="PauseMenu" type="Control" parent="." unique_id=848316858]
+process_mode = 3
 visible = false
-offset_left = 374.0
-offset_top = 458.0
-offset_right = 782.0
-offset_bottom = 579.0
-text = "PLAY AGAIN"
-
-[node name="ColorLabel" type="Label" parent="." unique_id=2075596636]
+layout_mode = 3
+anchors_preset = 0
 offset_right = 40.0
-offset_bottom = 23.0
-text = "Red"
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=1260625403]
+layout_mode = 0
+offset_right = 1197.0
+offset_bottom = 687.0
+color = Color(0.7647059, 0.5372549, 0.57254905, 0.3764706)
+
+[node name="PauseLabel" type="Label" parent="PauseMenu" unique_id=62121007]
+layout_mode = 0
+offset_right = 1158.0
+offset_bottom = 650.0
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = SubResource("SystemFont_8e0wm")
+theme_override_font_sizes/font_size = 50
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resumebutton" type="TextureButton" parent="PauseMenu" unique_id=315573240]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 371.0
+offset_right = 608.0
+offset_bottom = 435.0
+texture_normal = ExtResource("8_wkp8b")
+texture_pressed = ExtResource("9_20pc6")
+texture_hover = ExtResource("10_5vvyt")
 
 [connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="PauseMenu/Resumebutton" to="." method="_on_resumebutton_pressed"]

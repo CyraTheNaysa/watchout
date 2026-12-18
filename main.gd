@@ -50,7 +50,7 @@ func game_over():
 func add_miss():
 	misses += 1
 	$MissLabel.text = "Misses: " + str(misses)
-	if misses >= 3:
+	if misses >= 5:
 		game_over()
 	combo = 0
 	$ComboLabel.text = "Combo : 0"
@@ -78,6 +78,17 @@ func add_score():
 func _on_restart_button_pressed():
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+	
 func update_color(color: String):
 	$ColorLabel.text = color.to_upper()
+
+func _on_pause_button_pressed():
+	get_tree().paused = true
+	$PauseMenu.visible = true
+func _on_resumebutton_pressed():
+	get_tree().paused = false
+	$PauseMenu.visible = false
+
+func score_popup():
+	$Player/popup.visible = true
 	
