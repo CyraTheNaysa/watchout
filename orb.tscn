@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://j5ivtqftvccl" path="res://orb.gd" id="1_xdlj8"]
 [ext_resource type="Texture2D" uid="uid://dsljhifyolr8y" path="res://blue-orb.png" id="3_vx8ir"]
 [ext_resource type="Texture2D" uid="uid://d1qcilalgk4ii" path="res://yellow-orb.png" id="4_73urv"]
-[ext_resource type="Texture2D" uid="uid://dloynfxqfh3x8" path="res://icon.svg" id="5_73urv"]
+[ext_resource type="Texture2D" uid="uid://cq3rhdj6aqywa" path="res://green-orb.png" id="5_3niym"]
+[ext_resource type="Texture2D" uid="uid://b7oeht5lx727e" path="res://purple-orb.png" id="6_jg7xi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2qvkr"]
 radius = 32.280025
@@ -15,8 +16,8 @@ script = ExtResource("1_xdlj8")
 red_texture = ExtResource("1_ogqpy")
 blue_texture = ExtResource("3_vx8ir")
 yellow_texture = ExtResource("4_73urv")
-green_texture = ExtResource("5_73urv")
-purple_texture = ExtResource("5_73urv")
+green_texture = ExtResource("5_3niym")
+purple_texture = ExtResource("6_jg7xi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1375616482]
 texture = ExtResource("1_ogqpy")

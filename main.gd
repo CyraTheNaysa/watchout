@@ -17,6 +17,8 @@ var save_path = "user://save.cfg"
 func _ready():
 	randomize()
 	loadbestscore()
+	difficulty()
+	countdown()
 func spawn_orb():
 	var random_x = randf_range(40,1112)
 	var attempt = 0
@@ -42,16 +44,19 @@ func _process(delta):
 func victory():
 	if get_tree().paused:
 		return
+	screenshake()
 	get_tree().paused = true
-	$VictoryLabel.visible = true
-	$RestartButton.visible = true
+	$Stats/VictoryLabel.visible = true
+	$Stats/RestartButton.visible = true
+	stats()
 func game_over():
 	if get_tree().paused:
 		return
+	await screenshake(12.0,0.3)
 	get_tree().paused = true
-	$GameOverLabel.visible = true
-	$RestartButton.visible = true
-	
+	$Stats/GameOverLabel.visible = true
+	$Stats/RestartButton.visible = true
+	stats()
 func add_miss():
 	misses += 1
 	total_miss += 1
@@ -67,6 +72,17 @@ func add_score():
 	if get_tree().paused:
 		return
 	combo += 1
+	match combo:
+		3:
+			show_milestone("NICEEEE!!! :D")
+		5:
+			show_milestone("bro is cooking")
+		10:
+			show_milestone("YOOOOO!!!")
+		15:
+			show_milestone("UNSTOPPABLE")
+		20:
+			show_milestone("absolute cinema")
 	best_combo = max(best_combo, combo)
 	var points = 1
 	if combo >= 5:
@@ -76,9 +92,9 @@ func add_score():
 	score += points
 	$ScoreLabel.text = "Score : " + str(score)
 	$ComboLabel.text = "Combo : " + str(combo)
-	spawn_interval = max(0.5,1.5 - (score * 0.02))
-	var new_speed = min(base_fall_speed + score *5, max_fall_speed)
-	get_tree().set_meta("orb_fall_speed", new_speed)
+	animatelabel($ScoreLabel)
+	animatelabel($ComboLabel)
+	difficulty()
 	if score >= 50:
 		victory()
 		stats()
@@ -139,4 +155,57 @@ func stats():
 	$Stats/catch.text = "Orbs Collected : " + str(total_catches)
 	$Stats/miss.text = "Orbs Missed : " + str(total_miss)
 	$ComboLabel.text = "Combo : " + str(best_combo)
-	$Stats.visible = true
+	$Stats/finalscore.visible = true
+	$Stats/catch.visible = true
+	$Stats/miss.visible = true
+	$Stats/bestcombo.visible = true
+	$Stats/bestscoreLabel.visible = true
+	$Stats/BG.visible = true
+func show_milestone(message: String):
+	$MilestoneLabel.text = message
+	$MilestoneLabel.visible =true
+	$MilestoneLabel.modulate.a = 1.0
+	$MilestoneLabel.scale = Vector2.ONE
+	var tween = create_tween()
+	tween.tween_property($MilestoneLabel, "scale", Vector2(1.4,1.4),0.2)
+	tween.tween_interval(0.7)
+	tween.tween_property($MilestoneLabel,"modulate:a",0.0,0.3)
+	await tween.finished
+	$MilestoneLabel.visible = false
+	$MilestoneLabel.modulate.a = 1.0
+	$MilestoneLabel.scale = Vector2.ONE
+	
+func screenshake(intensity: float = 8.0, duration: float = 0.25):
+	var originalposition = position
+	var elapsed = 0.0
+	while elapsed < duration:
+		position = originalposition + Vector2(randf_range(-intensity,intensity),randf_range(-intensity,intensity))
+		await get_tree().create_timer(0.03).timeout
+		elapsed += 0.03
+func animatelabel(label: Control):
+	label.scale = Vector2.ONE
+	var tween = create_tween()
+	tween.tween_property(label, "scale",Vector2(1.25,1.25),0.1)
+	tween.tween_property(label, "scale",Vector2.ONE,0.15)
+func difficulty():
+	if score < 15:
+		spawn_interval = 1.5
+		get_tree().set_meta("orb_fall_speed",250)
+	elif score < 35:
+		spawn_interval = 1.1
+		get_tree().set_meta("orb_fall_speed",350)
+	else:
+		spawn_interval = 0.7
+		get_tree().set_meta("orb_fall_speed",500)
+
+func countdown():
+	get_tree().paused = true
+	$countdown.visible= true
+	for number in["3","2","1","GO!"]:
+		$countdown.text = number
+		$countdown.scale = Vector2.ONE
+		var tween = create_tween()
+		tween.tween_property($countdown,"scale",Vector2(1.5,1.5),0.4)
+		await get_tree().create_timer(0.8, true).timeout
+	$countdown.visible = false
+	get_tree().paused = false
