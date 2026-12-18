@@ -49,7 +49,9 @@ func catchfx():
 	is_catching = true
 	set_deferred("monitoring",false)
 	var tween = create_tween()
-	tween.tween_property(self,"scale",Vector2.ZERO,0.15)
-	tween.parallel().tween_property(self,"modulate:a",0.0,0.15)
+	tween.set_parallel(true)
+	tween.tween_property(self,"scale",Vector2.ZERO,0.18)
+	tween.parallel().tween_property(self,"modulate:a",0.0,0.18)
+	tween.tween_property(self, "rotation",rotation + TAU, 0.18)
 	await tween.finished
 	queue_free()

@@ -45,6 +45,7 @@ func select_color(index: int):
 	
 func bouncefx():
 	var tween = create_tween()
-	tween.tween_property($Sprite2D,"scale", Vector2(1.15,0.82),0.08)
+	tween.tween_property($Sprite2D,"scale", Vector2(1.2,0.85),0.07)
+	tween.tween_property($Sprite2D, "scale", Vector2(0.9,1.1),0.08)
 	tween.tween_property($Sprite2D, "scale", Vector2.ONE,0.12)
 			

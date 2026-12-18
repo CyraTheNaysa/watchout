@@ -15,11 +15,33 @@ var best_score = 0
 var total_catches = 0
 var total_miss = 0
 var save_path = "user://save.cfg"
+var background =[
+	Color("#ffd6d6"),
+	Color("#d6e5ff"),
+	Color("#d6ffdf"),
+	Color("#fff0c9"),
+	Color("#ead6ff"),
+	Color("#d6f5f5"),
+	Color("#c9e4de"),
+	Color("#ffe5ec"),
+	Color("#e0c3fc"),
+	Color("#fef9c3"),
+	Color("#dbeafe"),
+	Color("#fce7f3"),
+	Color("#dcfce7"),
+	Color("#ffedd5"),
+	Color("#ede9fe")
+]
+func randomizebg():
+	var chosenbg = background.pick_random()
+	$TextureRect.modulate = chosenbg
 func _ready():
 	randomize()
+	randomizebg()
 	loadbestscore()
 	difficulty()
-	fadein()
+	get_tree().paused = true
+	await fadein()
 	countdown()
 func spawn_orb():
 	var random_x = randf_range(40,1112)
@@ -65,6 +87,10 @@ func victory():
 	var tween = create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property($Stats/RestartButton,"modulate:a",1.0,0.3)
+	$Stats/TextureButton.visible = true
+	$Stats/TextureButton.modulate.a = 0.0
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($Stats/TextureButton, "modulate:a",1.0,0.3)
 	stats()
 func game_over():
 	if gameended:
@@ -82,7 +108,12 @@ func game_over():
 	var tween = create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property($Stats/RestartButton, "modulate:a",1.0,0.3)
+	$Stats/TextureButton.visible = true
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($Stats/TextureButton, "modulate:a",1.0,0.3)
+	
 	stats()
+	
 func add_miss():
 	misses += 1
 	total_miss += 1
@@ -252,6 +283,13 @@ func fadein():
 	$fadeoverlay.visible = true
 	$fadeoverlay.color = Color.BLACK
 	var tween = create_tween()
-	tween.tween_property($fadeoverlay, "color:a",0.0,0.5)
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($fadeoverlay, "modulate:a",0.0,0.5)
 	await tween.finished
 	$fadeoverlay.visible = false
+	$fadeoverlay.modulate.a = 1.0
+
+
+func _on_texture_button_pressed():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://main_menu.tscn")

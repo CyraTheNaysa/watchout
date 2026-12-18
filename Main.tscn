@@ -18,6 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://ck3kaos5l0lut" path="res://win-bg.png" id="13_sc1dx"]
 [ext_resource type="Texture2D" uid="uid://c2jq8qj3a17br" path="res://restart-pressed.png" id="14_j4qnp"]
 [ext_resource type="Texture2D" uid="uid://dowb06x8etlqo" path="res://restart-hover.png" id="15_fpfj3"]
+[ext_resource type="Texture2D" uid="uid://ckjyo5e2xajw" path="res://mainmenu.png" id="19_devvj"]
+[ext_resource type="Texture2D" uid="uid://w3grmeenutyj" path="res://mainmenu-pressed.png" id="20_3b0ty"]
+[ext_resource type="Texture2D" uid="uid://becksbe75ljro" path="res://mainmenu-hover.png" id="21_bg4s2"]
 
 [sub_resource type="SystemFont" id="SystemFont_8e0wm"]
 force_autohinter = true
@@ -270,6 +273,20 @@ texture_normal = ExtResource("12_5vvyt")
 texture_pressed = ExtResource("14_j4qnp")
 texture_hover = ExtResource("15_fpfj3")
 
+[node name="TextureButton" type="TextureButton" parent="Stats" unique_id=1840415790]
+process_mode = 3
+visible = false
+z_index = 10
+layout_mode = 0
+offset_left = 725.0
+offset_top = 492.0
+offset_right = 789.0
+offset_bottom = 556.0
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("19_devvj")
+texture_pressed = ExtResource("20_3b0ty")
+texture_hover = ExtResource("21_bg4s2")
+
 [node name="MilestoneLabel" type="Label" parent="." unique_id=1531893447]
 visible = false
 offset_left = 388.0
@@ -312,3 +329,4 @@ vertical_alignment = 1
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="PauseMenu/Resumebutton" to="." method="_on_resumebutton_pressed"]
 [connection signal="pressed" from="Stats/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Stats/TextureButton" to="." method="_on_texture_button_pressed"]
